@@ -1,0 +1,300 @@
+/* =============================================
+   ACS International — Header CSS
+   Depends on: global.css
+   ============================================= */
+
+/* -----------------------------------------------
+   Site Header Shell
+----------------------------------------------- */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0;
+  transition: background var(--transition), box-shadow var(--transition);
+}
+
+.site-header.scrolled {
+  background: rgba(10, 12, 16, 0.97);
+  box-shadow: 0 1px 0 rgba(0, 170, 255, 0.2);
+  backdrop-filter: blur(12px);
+}
+
+/* -----------------------------------------------
+   Top Bar
+----------------------------------------------- */
+.header-topbar {
+  background: var(--color-accent);
+  padding: 6px 0;
+  font-family: var(--font-condensed);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-black);
+}
+
+.header-topbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.topbar-links a:hover { opacity: 0.7; }
+
+/* -----------------------------------------------
+   Main Header Row
+----------------------------------------------- */
+.header-main {
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(0, 170, 255, 0.12);
+}
+
+.header-main .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* -----------------------------------------------
+   Logo
+----------------------------------------------- */
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.logo-mark {
+  width: 48px;
+  height: 48px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-mark svg {
+  width: 48px;
+  height: 48px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo-text .logo-name {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 0.08em;
+  color: var(--color-white);
+}
+
+.logo-text .logo-tagline {
+  font-family: var(--font-condensed);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-top: 2px;
+}
+
+/* -----------------------------------------------
+   Navigation
+----------------------------------------------- */
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  font-family: var(--font-condensed);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-steel);
+  transition: color var(--transition);
+  border-radius: var(--radius);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-white);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 14px;
+  right: 14px;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transition: transform var(--transition);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.nav-arrow {
+  font-size: 10px;
+  transition: transform var(--transition);
+}
+
+.nav-item:hover .nav-arrow {
+  transform: rotate(180deg);
+}
+
+/* -----------------------------------------------
+   Dropdown
+----------------------------------------------- */
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  width: 280px;
+  background: var(--color-dark);
+  border: 1px solid rgba(0, 170, 255, 0.15);
+  border-top: 2px solid var(--color-accent);
+  padding: 8px 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: all var(--transition);
+  z-index: 100;
+  list-style: none;
+}
+
+.nav-item:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-item a {
+  display: block;
+  padding: 10px 20px;
+  font-family: var(--font-condensed);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-steel);
+  transition: all var(--transition);
+  border-left: 2px solid transparent;
+}
+
+.dropdown-item a:hover {
+  color: var(--color-white);
+  background: rgba(0, 170, 255, 0.06);
+  border-left-color: var(--color-accent);
+  padding-left: 24px;
+}
+
+/* -----------------------------------------------
+   Header CTA Buttons
+----------------------------------------------- */
+.header-cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* -----------------------------------------------
+   Hamburger (mobile)
+----------------------------------------------- */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--color-steel);
+  transition: all var(--transition);
+}
+
+/* -----------------------------------------------
+   Mobile Nav Overlay
+----------------------------------------------- */
+.mobile-nav-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(10, 12, 16, 0.98);
+  backdrop-filter: blur(12px);
+  padding: 100px 40px 40px;
+}
+
+.mobile-nav-overlay.open {
+  display: flex;
+  align-items: flex-start;
+}
+
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.mobile-nav-links a {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 36px;
+  letter-spacing: 0.04em;
+  color: var(--color-steel);
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: color var(--transition);
+}
+
+.mobile-nav-links a:hover {
+  color: var(--color-white);
+}
+
+/* -----------------------------------------------
+   Header Responsive
+----------------------------------------------- */
+@media (max-width: 768px) {
+  .site-nav,
+  .header-cta .btn-outline { display: none; }
+
+  .hamburger { display: flex; }
+
+  .header-topbar,
+  .topbar-links { display: none; }
+}
